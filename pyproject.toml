@@ -7,21 +7,22 @@ authors = [
 ]
 license = { file = "LICENSE" }
 readme = "README.md"
-requires-python = ">=3.12,<3.15"
+requires-python = ">=3.12"
 dependencies = [
-    "polars (>=1.31.0,<2.0.0)",
-    "numpy (>=2.3.1,<3.0.0)",
-    "rich (>=14.0.0,<15.0.0)",
-    "scikit-learn (>=1.7.0,<2.0.0)",
-    "matplotlib (>=3.10.3,<4.0.0)",
-    "seaborn (>=0.13.2,<0.14.0)",
-    "tgt (>=1.5,<2.0)",
-    "torch",
-    "torchaudio",
-    "torchcodec",
-    "ruff>=0.6",
-    "scipy>=1.18.0",
+    "polars>=1.0",
+    "numpy>=1.24",
+    "rich>=10",
+    "scikit-learn>=1.0",
+    "matplotlib>=3.5",
+    "tgt>=1.5",
 ]
+
+[project.optional-dependencies]
+cuda = ["torch"]
+examples = ["torch", "torchaudio", "torchcodec"]
+
+[dependency-groups]
+dev = ["ruff>=0.6"]
 
 [project.urls]
 Homepage = "https://github.com/nicolvisser/samediff"
